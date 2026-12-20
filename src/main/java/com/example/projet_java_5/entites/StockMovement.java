@@ -26,7 +26,7 @@ public class StockMovement {
     @Column(nullable = false)
     private LocalDateTime movementDate = LocalDateTime.now();
 
-    private String reason;                      // e.g. "purchase", "sale", "damaged"
+    private String reason;
 
     public StockMovement() {}
 

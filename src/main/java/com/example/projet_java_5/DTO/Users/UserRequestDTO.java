@@ -1,5 +1,6 @@
 package com.example.projet_java_5.DTO.Users;
 
+import com.example.projet_java_5.Validation.Password.StrongPassword;
 import com.example.projet_java_5.entites.User;
 import com.example.projet_java_5.enums.Role;
 import jakarta.validation.constraints.Email;
@@ -14,7 +15,7 @@ public class UserRequestDTO {
     private String username;
 
     @NotBlank(message = "Le mot de passe est obligatoire")
-    @Size(min = 6, message = "Le mot de passe doit avoir au moins 6 caractères")
+    @StrongPassword
     private String password;
 
     @NotBlank(message = "L'email est obligatoire")
