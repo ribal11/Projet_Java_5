@@ -6,13 +6,17 @@ import com.example.projet_java_5.Exceptions.ResourceNotFoundException;
 import com.example.projet_java_5.Mappers.UserMapper;
 import com.example.projet_java_5.Repositories.UserRepo;
 import com.example.projet_java_5.entites.User;
+import org.jspecify.annotations.NullMarked;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class UserService {
+public class UserService implements UserDetailsService {
 
     private final UserRepo repo;
     private final PasswordEncoder passwordEncoder;
@@ -60,5 +64,16 @@ public class UserService {
             throw new ResourceNotFoundException("Utilisateur non trouvé : " + id);
         }
         repo.deleteById(id);
+    }
+
+    @NullMarked()
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        User user = repo.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("Utilisateur introuvable"));
+        return org.springframework.security.core.userdetails.User.withUsername(user.getUsername())
+                .password(user.getPassword())
+                .roles(user.getRole().name())
+                .disabled(!user.isEnabled())
+                .build();
     }
 }
