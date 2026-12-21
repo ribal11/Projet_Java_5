@@ -39,7 +39,7 @@ public class Product {
     private Category category;
 
 
-
+     @ManyToMany
      @JoinTable(name = "product_supplier",
              joinColumns = @JoinColumn(name = "product_id"),
              inverseJoinColumns = @JoinColumn(name = "supplier_id"))
