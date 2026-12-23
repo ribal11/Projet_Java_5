@@ -31,6 +31,9 @@ public class Product {
     @Column(nullable = false)
     private int lowStockThreshold = 10;
 
+    @Column(precision = 10, scale = 2)
+    private BigDecimal averageCost = BigDecimal.ZERO;
+
     @Version
     private Long version;
 
@@ -77,8 +80,21 @@ public class Product {
     public int getLowStockThreshold() { return lowStockThreshold; }
     public void setLowStockThreshold(int lowStockThreshold) { this.lowStockThreshold = lowStockThreshold; }
 
+    public BigDecimal getAverageCost() {
+        return averageCost == null ? BigDecimal.ZERO : averageCost;
+    }
+    public void setAverageCost(BigDecimal averageCost) { this.averageCost = averageCost; }
+
     public Long getVersion() { return version; }          // no setter: Hibernate manages it
 
     public Category getCategory() { return category; }
     public void setCategory(Category category) { this.category = category; }
+
+    public Set<Supplier> getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(Set<Supplier> suppliers) {
+        this.suppliers = suppliers;
+    }
 }
