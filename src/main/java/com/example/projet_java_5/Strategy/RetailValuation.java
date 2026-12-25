@@ -5,12 +5,12 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
-@Component("retail")                        // the bean name becomes the key in the Map
+@Component("retail")
 public class RetailValuation implements ValuationStrategy {
 
     @Override
     public BigDecimal valueOf(Product product) {
-        int units = Math.max(0, product.getQuantity());     // negative (backorder) stock has no value
+        int units = Math.max(0, product.getQuantity());
         return product.getPrice().multiply(BigDecimal.valueOf(units));
     }
 }

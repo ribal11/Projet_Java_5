@@ -17,7 +17,7 @@ import java.util.Set;
 public class StockValuationService {
 
     private final ProductRepo productRepo;
-    private final Map<String, ValuationStrategy> strategies;   // Spring fills it: bean name -> implementation
+    private final Map<String, ValuationStrategy> strategies;
 
     public StockValuationService(ProductRepo productRepo, Map<String, ValuationStrategy> strategies) {
         this.productRepo = productRepo;
@@ -30,7 +30,7 @@ public class StockValuationService {
 
     @Transactional(readOnly = true)
     public StockValuationDTO calculate(String method) {
-        ValuationStrategy strategy = strategies.get(method);       // the user's choice, at runtime
+        ValuationStrategy strategy = strategies.get(method);
 
 
         List<Product> products = productRepo.findAll();

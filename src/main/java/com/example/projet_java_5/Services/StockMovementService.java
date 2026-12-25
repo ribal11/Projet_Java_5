@@ -64,7 +64,7 @@ public class StockMovementService {
             product.setQuantity(product.getQuantity() - dto.getQuantity());
             movement.setUnitCost(null);
         } else {
-            // weighted average cost (CUMP)
+
             int oldQty = Math.max(0, product.getQuantity());
             BigDecimal oldValue = product.getAverageCost().multiply(BigDecimal.valueOf(oldQty));
             BigDecimal inValue = dto.getUnitCost().multiply(BigDecimal.valueOf(dto.getQuantity()));
